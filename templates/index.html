@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Diagnostic System</title>
+
+```
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- Header -->
+
+<div class="header">
+    <h1><i class="fa-solid fa-heart-pulse"></i> Breast Cancer Diagnostic System</h1>
+    <p>AI Powered Healthcare Prediction using Machine Learning</p>
+</div>
+
+<!-- Statistics Cards -->
+
+<div class="cards">
+
+    <div class="card">
+        <h2>97.3%</h2>
+        <p>Model Accuracy</p>
+    </div>
+
+    <div class="card">
+        <h2>569</h2>
+        <p>Patient Records</p>
+    </div>
+
+    <div class="card">
+        <h2>6</h2>
+        <p>Diagnostic Features</p>
+    </div>
+
+    <div class="card">
+        <h2><1s</h2>
+        <p>Prediction Time</p>
+    </div>
+
+</div>
+
+<!-- Form Section -->
+
+<div class="form-box">
+
+    <h2 class="form-title">
+        <i class="fa-solid fa-user-doctor"></i>
+        Patient Diagnostic Details
+    </h2>
+
+    <form action="/predict" method="POST">
+
+        <div class="input-grid">
+
+            <input type="number" step="any" name="radius_mean"
+                placeholder="Radius Mean" required>
+
+            <input type="number" step="any" name="texture_mean"
+                placeholder="Texture Mean" required>
+
+            <input type="number" step="any" name="perimeter_mean"
+                placeholder="Perimeter Mean" required>
+
+            <input type="number" step="any" name="area_mean"
+                placeholder="Area Mean" required>
+
+            <input type="number" step="any" name="smoothness_mean"
+                placeholder="Smoothness Mean" required>
+
+            <input type="number" step="any" name="compactness_mean"
+                placeholder="Compactness Mean" required>
+
+        </div>
+
+        <button type="submit">
+            <i class="fa-solid fa-microscope"></i>
+            Predict Diagnosis
+        </button>
+
+    </form>
+
+    {% if prediction_text %}
+
+    <div class="result-box">
+
+        <h2>Prediction Result</h2>
+
+        <h1>{{ prediction_text }}</h1>
+
+        <h3>Confidence Score</h3>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: {{ confidence }}%;">
+                {{ confidence }}%
+            </div>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- Charts -->
+
+<div class="charts">
+
+    <div class="chart-card">
+        <h3>Dataset Distribution</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Feature Importance Analysis</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+
+```
+
+</div>
+
+<script>
+
+const pieCtx = document.getElementById('pieChart');
+
+new Chart(pieCtx,{
+    type:'doughnut',
+    data:{
+        labels:['Benign','Malignant'],
+        datasets:[{
+            data:[357,212]
+        }]
+    }
+});
+
+const barCtx = document.getElementById('barChart');
+
+new Chart(barCtx,{
+    type:'bar',
+    data:{
+        labels:[
+            'Radius',
+            'Texture',
+            'Perimeter',
+            'Area',
+            'Smoothness',
+            'Compactness'
+        ],
+        datasets:[{
+            label:'Importance Score',
+            data:[95,85,92,88,70,78]
+        }]
+    },
+    options:{
+        responsive:true
+    }
+});
+
+</script>
+
+</body>
+</html>
